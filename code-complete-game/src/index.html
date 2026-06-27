@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="X-UA-Compatible" content="ie=edge" />
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self' 'unsafe-eval' 'unsafe-inline';" />
+    <title>Fox Pet</title>
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./sprites.css" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="inner">
+        <div class="game day"></div>
+        <div class="meters hidden">
+          <div class="meter-wrapper">
+            <label for="health">HP:</label>
+            <progress id="health" max="100" value="100"></progress>
+          </div>
+          <div class="meter-wrapper">
+            <label for="happiness">Joy:</label>
+            <progress id="happiness" max="100" value="100"></progress>
+          </div>
+          <div class="coin-counter meter-wrapper">
+            🪙 <span id="coin-amount">0</span>
+          </div>
+        </div>
+        <div class="fox hidden"></div>
+        <div class="poop-bag hidden"></div>
+        <div class="foreground-rain"></div>
+        <div class="foreground-snow"></div>
+        <div class="foreground-wind"></div>
+        <button id="sound-btn" class="sound-btn">🔊</button>
+        <div class="frame"></div>
+        <div class="modal">
+          <div class="modal-inner">
+            <h2>Select your Pet!</h2>
+            <div class="char-select-btns">
+              <button class="char-btn" data-char="fox">🦊 Fox</button>
+              <button class="char-btn" data-char="panda">🐼 Panda</button>
+            </div>
+          </div>
+        </div>
+        <div class="shop-modal hidden">
+          <div class="shop-modal-inner">
+            <h2>Fox Shop</h2>
+            <div class="shop-items">
+              <button class="shop-btn" data-item="food">🍣 Premium Sushi (10 🪙)</button>
+              <button class="shop-btn" data-item="toy">⚽ Bouncy Ball (5 🪙)</button>
+            </div>
+            <button class="shop-close-btn">Close</button>
+          </div>
+        </div>
+        <div class="minigame-modal hidden">
+          <div class="minigame-header">
+            <span class="minigame-score">Score: 0</span>
+            <span class="minigame-time">Time: 10s</span>
+          </div>
+          <div class="falling-items-container"></div>
+        </div>
+        <div class="buttons">
+          <button class="btn left-btn"></button>
+          <button class="btn middle-btn"></button>
+          <button class="btn right-btn"></button>
+        </div>
+        <div class="icons">
+          <div class="icon highlighted fish-icon"></div>
+          <div class="icon poop-icon"></div>
+          <div class="icon weather-icon"></div>
+          <div class="icon shop-icon"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="./init.js"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').then(registration => {
+            console.log('SW registered: ', registration);
+          }).catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

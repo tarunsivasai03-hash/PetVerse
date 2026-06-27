@@ -1,0 +1,583 @@
+/* general */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  overflow: hidden;
+  width: 100vw;
+  height: 100vh;
+}
+
+.container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+/* frame and background */
+
+.frame {
+  height: 762px;
+  width: 762px;
+  position: relative;
+}
+
+.inner {
+  position: relative;
+  width: 762px;
+  height: 762px;
+  transform-origin: center center;
+}
+
+.game {
+  width: 628px;
+  height: 577px;
+  position: absolute;
+  top: 62px;
+  left: 67px;
+}
+
+.game.night {
+  width: 716px;
+  top: 62px;
+  left: -19px;
+}
+
+.hidden {
+  display: none;
+}
+
+/* buttons */
+
+.buttons {
+  position: absolute;
+  top: 674px;
+  left: 266px;
+  height: 71px;
+  width: 228px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.icons {
+  position: absolute;
+  top: 572px;
+  left: 194px;
+  height: 67px;
+  width: 374px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+/* lol poop */
+
+.poop-bag {
+  position: absolute;
+  top: 300px;
+  left: 160px;
+}
+
+/* modal */
+
+.modal-inner {
+  background-color: blueviolet;
+  color: white;
+  padding: 20px;
+  font-size: 20px;
+  border-radius: 5px;
+}
+
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+}
+
+.modal.hidden,
+.modal:empty {
+  display: none;
+}
+
+.modal-inner:empty {
+  display: none;
+}
+
+/* the fox */
+
+.fox {
+  position: absolute;
+  top: 336px;
+  left: 285px;
+  transform-origin: bottom center;
+  transition: transform 0.5s ease;
+}
+
+.fox[data-stage="baby"]:not(.fox-egg):not(.fox-dead) {
+  transform: scale(0.6);
+}
+
+.fox[data-stage="teen"]:not(.fox-egg):not(.fox-dead) {
+  transform: scale(0.8);
+}
+
+.fox-pooping {
+  top: 319px;
+  left: 159px;
+}
+
+.fox-celebrate {
+  top: 290px;
+  left: 290px;
+}
+
+.fox-rain {
+  top: 362px;
+}
+
+.fox-hungry {
+  top: 362px;
+}
+
+.fox-eating {
+  top: 362px;
+}
+
+.fox-egg {
+  top: 289px;
+  left: 248px;
+}
+
+.fox-sleep {
+  top: 351px;
+  left: 445px;
+}
+
+.fox-dead {
+  top: 380px;
+  left: 243px;
+}
+
+/* meters */
+.meters {
+  position: absolute;
+  top: 80px;
+  left: 200px;
+  width: 360px;
+  display: flex;
+  justify-content: space-between;
+  z-index: 10;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+}
+
+.meters.hidden {
+  display: none;
+}
+
+.meter-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background-color: rgba(255, 255, 255, 0.7);
+  padding: 5px 10px;
+  border-radius: 8px;
+  border: 2px solid #333;
+}
+
+progress {
+  width: 100px;
+  height: 20px;
+  appearance: none;
+}
+
+progress::-webkit-progress-bar {
+  background-color: #ddd;
+  border-radius: 4px;
+  border: 1px solid #999;
+}
+
+progress::-webkit-progress-value {
+  border-radius: 4px;
+}
+
+#health::-webkit-progress-value {
+  background-color: #e74c3c;
+}
+
+#happiness::-webkit-progress-value {
+  background-color: #f1c40f;
+}
+
+.coin-counter {
+  margin-left: auto;
+  font-size: 18px;
+  color: #333;
+  background-color: rgba(255, 255, 255, 0.9);
+}
+
+.modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 100;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.3s ease-out;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal.hidden,
+.modal-inner:empty {
+  display: none;
+}
+
+.modal-inner {
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  border-radius: 20px;
+  padding: 30px 40px;
+  text-align: center;
+  color: #333;
+  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+  font-size: 24px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.8);
+  border: 4px solid #fff;
+  transform: translateY(0);
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+@keyframes slideUp {
+  from { transform: translateY(50px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.char-select-btns {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-top: 25px;
+}
+
+.char-btn {
+  background: linear-gradient(to bottom, #f1c40f, #f39c12);
+  border: 3px solid #d35400;
+  border-radius: 12px;
+  padding: 12px 24px;
+  font-size: 22px;
+  font-family: inherit;
+  font-weight: bold;
+  color: #fff;
+  cursor: pointer;
+  text-shadow: 1px 1px 0px rgba(0,0,0,0.3);
+  box-shadow: 0 5px 0 #d35400, 0 8px 15px rgba(0,0,0,0.2);
+  transition: all 0.1s;
+}
+
+.char-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 7px 0 #d35400, 0 10px 20px rgba(0,0,0,0.3);
+  filter: brightness(1.1);
+}
+
+.char-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #d35400, 0 2px 5px rgba(0,0,0,0.2);
+}
+
+.shop-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 150;
+  backdrop-filter: blur(5px);
+  background: rgba(0, 0, 0, 0.4);
+  animation: fadeIn 0.3s ease-out;
+}
+.shop-modal.hidden {
+  display: none;
+}
+.shop-modal-inner {
+  background: linear-gradient(135deg, #ffffff, #f0f0f0);
+  border-radius: 20px;
+  padding: 30px 40px;
+  text-align: center;
+  color: #333;
+  font-family: 'Comic Sans MS', 'Arial Rounded MT Bold', sans-serif;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.5), inset 0 2px 0 rgba(255,255,255,0.8);
+  border: 4px solid #fff;
+  min-width: 320px;
+  animation: slideUp 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.shop-modal-inner h2 {
+  margin-top: 0;
+  color: #333;
+}
+.shop-items {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 15px;
+  width: 100%;
+  margin-bottom: 25px;
+}
+.shop-btn {
+  background: linear-gradient(to bottom, #ffffff, #e0e0e0);
+  border: 3px solid #333;
+  padding: 15px 10px;
+  font-size: 16px;
+  cursor: pointer;
+  border-radius: 15px;
+  font-weight: bold;
+  font-family: inherit;
+  color: #333;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-shadow: 0 4px 0 #888, 0 8px 15px rgba(0,0,0,0.2);
+  transition: all 0.1s ease-in-out;
+}
+.shop-btn:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(to bottom, #ffffff, #f0f0f0);
+  box-shadow: 0 6px 0 #888, 0 10px 20px rgba(0,0,0,0.25);
+  border-color: #f39c12;
+}
+.shop-btn:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #888, 0 2px 5px rgba(0,0,0,0.2);
+}
+.shop-btn.equipped {
+  background: linear-gradient(to bottom, #d4efdf, #a9dfbf);
+  border-color: #27ae60;
+  box-shadow: 0 4px 0 #229954, 0 8px 15px rgba(0,0,0,0.2);
+}
+.shop-btn.equipped:hover {
+  background: linear-gradient(to bottom, #e9f7ef, #a9dfbf);
+  box-shadow: 0 6px 0 #229954, 0 10px 20px rgba(0,0,0,0.25);
+}
+.shop-btn.equipped:active {
+  transform: translateY(4px);
+  box-shadow: 0 0px 0 #229954, 0 2px 5px rgba(0,0,0,0.2);
+}
+.shop-close-btn {
+  padding: 12px 40px;
+  background: linear-gradient(to bottom, #e74c3c, #c0392b);
+  color: #fff;
+  border: 3px solid #922b21;
+  border-radius: 12px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 18px;
+  font-family: inherit;
+  box-shadow: 0 5px 0 #7b241c, 0 8px 15px rgba(0,0,0,0.3);
+  transition: all 0.1s;
+}
+.shop-close-btn:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.1);
+  box-shadow: 0 7px 0 #7b241c, 0 10px 20px rgba(0,0,0,0.4);
+}
+.shop-close-btn:active {
+  transform: translateY(5px);
+  box-shadow: 0 0px 0 #7b241c, 0 2px 5px rgba(0,0,0,0.2);
+}
+
+
+/* Minigame */
+.minigame-modal {
+  position: absolute;
+  top: 62px;
+  left: 67px;
+  width: 628px;
+  height: 577px;
+  background-color: rgba(0, 0, 0, 0.7);
+  z-index: 200;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.minigame-modal.hidden {
+  display: none;
+}
+.minigame-header {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px;
+  color: white;
+  font-size: 24px;
+  font-family: 'Courier New', Courier, monospace;
+  font-weight: bold;
+  z-index: 201;
+}
+.falling-items-container {
+  position: relative;
+  flex-grow: 1;
+  width: 100%;
+}
+.falling-item {
+  position: absolute;
+  top: -50px;
+  font-size: 50px;
+  cursor: pointer;
+  user-select: none;
+  animation: fall linear forwards;
+  z-index: 205;
+}
+@keyframes fall {
+  to {
+    top: 600px;
+  }
+}
+
+/* Sound button */
+.sound-btn {
+  position: absolute;
+  top: 75px;
+  right: 80px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid #333;
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  font-size: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 101;
+  box-shadow: 0 3px 6px rgba(0,0,0,0.16);
+  transition: all 0.15s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.sound-btn:hover {
+  transform: scale(1.1);
+  background: #fff;
+}
+.sound-btn:active {
+  transform: scale(0.9);
+}
+
+/* Floating popups for minigame */
+.minigame-popup {
+  position: absolute;
+  font-size: 26px;
+  font-weight: bold;
+  font-family: 'Courier New', Courier, monospace;
+  pointer-events: none;
+  animation: floatUpAndFade 0.8s ease-out forwards;
+  z-index: 250;
+  text-shadow: 2px 2px 0px rgba(0,0,0,0.8);
+}
+.minigame-popup.good {
+  color: #2ecc71;
+}
+.minigame-popup.bad {
+  color: #e74c3c;
+}
+@keyframes floatUpAndFade {
+  0% {
+    transform: translateY(0) scale(0.8);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-90px) scale(1.2);
+    opacity: 0;
+  }
+}
+
+/* Equipped Shop Buttons */
+.shop-btn.equipped {
+  background-color: #2ecc71;
+  color: white;
+  border-color: #27ae60;
+}
+.shop-btn.equipped:hover {
+  background-color: #27ae60;
+}
+
+/* Pet Accessories */
+
+/* Base common rules */
+.fox[data-hat="true"]::after,
+.fox[data-sunglasses="true"]::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 12;
+  pointer-events: none;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+/* Hiding accessories during sleep/poop/dead/egg */
+.fox[class*="-sleep"]::after,
+.fox[class*="-sleep"]::before,
+.fox[class*="-poop"]::after,
+.fox[class*="-poop"]::before,
+.fox[class*="-dead"]::after,
+.fox[class*="-dead"]::before,
+.fox[class*="-egg"]::after,
+.fox[class*="-egg"]::before {
+  display: none !important;
+}
+
+/* Fox specific offsets (fox sprite head is roughly 100px from the bottom) */
+.fox[class*="fox-"][data-hat="true"]::after {
+  background-image: var(--accessory-hat);
+  bottom: 120px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 65px;
+  height: 45px;
+}
+.fox[class*="fox-"][data-sunglasses="true"]::before {
+  background-image: var(--accessory-sunglasses);
+  bottom: 95px;
+  width: 50px;
+  height: 28px;
+}
+
+/* Panda specific offsets (panda sprite is 140x140, head is roughly 95px from bottom) */
+.fox[class*="panda-"][data-hat="true"]::after {
+  background-image: var(--accessory-hat);
+  bottom: 105px;
+  left: 50%;
+  transform: translateX(-45%);
+  width: 75px;
+  height: 50px;
+}
+.fox[class*="panda-"][data-sunglasses="true"]::before {
+  background-image: var(--accessory-sunglasses);
+  bottom: 80px;
+  width: 55px;
+  height: 30px;
+}

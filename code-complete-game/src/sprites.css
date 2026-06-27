@@ -1,0 +1,635 @@
+.btn {
+  background-image: url(bg/BUTTONS/NotSelected.png);
+  background-position: 0px;
+  width: 62px;
+  height: 65px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border-color: transparent;
+  cursor: pointer;
+}
+
+.btn.middle-btn {
+  background-position: -84px 0px;
+}
+
+.btn.right-btn {
+  background-position: -167px 0px;
+}
+
+.btn:hover,
+.btn:focus {
+  background-image: url(bg/BUTTONS/Hover.png);
+}
+
+.btn:active {
+  background-image: url(bg/BUTTONS/Selected.png);
+}
+
+.icon {
+  background-image: url(bg/ICONS/NotSelected.png);
+  background-position: 0px;
+  width: 56px;
+  height: 65px;
+  overflow: hidden;
+  background-repeat: no-repeat;
+  background-color: transparent;
+  border-color: transparent;
+}
+
+.icon.poop-icon {
+  background-position: -162px 0px;
+}
+
+.icon.weather-icon {
+  background-position: -323px 0px;
+}
+
+.icon.shop-icon {
+  background-image: url(bg/ICONS/shop-icon.png) !important;
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  border: 3px solid transparent;
+  border-radius: 8px;
+}
+
+.icon.shop-icon::before {
+  content: "";
+}
+
+.icon.highlighted.shop-icon {
+  border-color: #f1c40f;
+  background-color: rgba(241, 196, 15, 0.3);
+}
+
+.icon.active.shop-icon {
+  border-color: #e67e22;
+  background-color: rgba(230, 126, 34, 0.5);
+}
+
+.icon.highlighted {
+  background-image: url(bg/ICONS/Hover.png);
+}
+
+.icon.active {
+  background-image: url(bg/ICONS/Selected.png);
+}
+
+.fox-static {
+  background-image: url(./pet/FoxBase.png);
+  width: 117px;
+  height: 165px;
+}
+
+.fox-idling {
+  background-image: url(./pet/AtRest.png);
+  background-repeat: no-repeat;
+  width: 117px;
+  height: 165px;
+  animation: idle 2s steps(3) infinite;
+}
+
+@keyframes idle {
+  to {
+    background-position: -372px;
+  }
+}
+
+.fox.fox-pooping {
+  background-image: url(./pet/Pooping.png);
+  background-position: -1836px;
+  background-repeat: no-repeat;
+  width: 204px;
+  height: 202px;
+  animation: pooping 5s steps(10);
+}
+
+.fox.fox-pooped {
+  background-image: url(./pet/Pooping.png);
+  background-position: -1836px;
+  background-repeat: no-repeat;
+  width: 204px;
+  height: 202px;
+}
+
+@keyframes pooping {
+  from {
+    background-position: 0;
+  }
+
+  to {
+    background-position: -2040px;
+  }
+}
+
+.fox-celebrate.fox {
+  background-image: url(./pet/Yay.png);
+  background-repeat: no-repeat;
+  width: 130.8px;
+  height: 213px;
+  animation: celebrate 2s steps(5) infinite;
+}
+
+@keyframes celebrate {
+  to {
+    background-position: -654px;
+  }
+}
+
+.fox-rain.fox {
+  background-image: url(./pet/Rain.png);
+  background-repeat: no-repeat;
+  width: 134px;
+  height: 153px;
+  animation: sit-in-the-rain 2s steps(5) infinite alternate;
+}
+
+@keyframes sit-in-the-rain {
+  to {
+    background-position: -670px;
+  }
+}
+
+.fox-hungry.fox {
+  background-image: url(./pet/Hungry.png);
+  background-repeat: no-repeat;
+  width: 130px;
+  height: 160px;
+  top: 339px;
+  animation: hungry 1s steps(2) infinite;
+}
+
+@keyframes hungry {
+  to {
+    background-position: -260px;
+  }
+}
+
+.fox-eating.fox {
+  background-image: url(./pet/Eating.png);
+  background-position: -1865.7px;
+  background-repeat: no-repeat;
+  width: 207.3px;
+  height: 148px;
+  top: 358px;
+  left: 81px;
+  animation: eating 3s steps(10);
+}
+
+@keyframes eating {
+  from {
+    background-position: 0;
+  }
+
+  to {
+    background-position: -2073px;
+  }
+}
+
+.fox-egg.fox {
+  background-image: url(./pet/Egg.png);
+  background-repeat: no-repeat;
+  background-position: -1050px;
+  width: 175px;
+  height: 217px;
+  animation: hatching 4s steps(7);
+}
+
+@keyframes hatching {
+  from {
+    background-position: 0;
+  }
+
+  to {
+    background-position: -1225px;
+  }
+}
+
+.fox-dead.fox {
+  background-image: url(./pet/TombStone.png);
+  background-repeat: no-repeat;
+  width: 118px;
+  height: 119px;
+  animation: being-dead 1s steps(3) infinite;
+}
+
+@keyframes being-dead {
+  to {
+    background-position: -354px;
+  }
+}
+
+.fox-sleep.fox {
+  background-image: url(./pet/Sleeping.png);
+  background-repeat: no-repeat;
+  width: 250px;
+  height: 155px;
+  animation: sleeping 4s steps(4) infinite;
+}
+
+@keyframes sleeping {
+  to {
+    background-position: -1000px;
+  }
+}
+
+.foreground-rain {
+  display: none;
+  background-image: url(./bg/rain.png);
+  animation: raining 0.5s steps(3) infinite;
+  width: 606px;
+  height: 516px;
+  overflow: hidden;
+  position: absolute;
+  top: 56px;
+  left: 60px;
+}
+
+.rain~.foreground-rain {
+  display: block;
+}
+
+@keyframes raining {
+  to {
+    background-position: -1818px;
+  }
+}
+
+.poop-bag {
+  position: absolute;
+  top: 400px;
+  left: 200px;
+  width: 99px;
+  height: 104px;
+  background-image: url("./pet/PoopBag.png");
+  animation: swing-poop-bag 1s steps(3) infinite alternate;
+  overflow: hidden;
+}
+
+.poop-bag.is-panda {
+  background-image: none;
+  animation: panda-poop-bag-anim 1s steps(3) infinite alternate;
+  width: 140px;
+  height: 140px;
+  top: 361px;
+  left: 285px;
+}
+
+@keyframes swing-poop-bag {
+  to {
+    background-position: -297px;
+  }
+}
+
+.frame {
+  background-image: url(./bg/FRAME.png);
+}
+
+.game {
+  background-image: url(./bg/DAY.png);
+}
+
+.game.night {
+  background-image: url(./bg/NIGHT.png);
+}
+
+.game.dead {
+  background-image: url(./bg/DEAD.png);
+}
+
+.game.rain {
+  background-image: url(./bg/RAINY.png);
+}
+
+body {
+  background-image: url(./bg/Canvas.png);
+}
+
+/* Custom Weather Overlays */
+.game.snow {
+  background-image: url(./bg/DAY.png);
+  filter: saturate(0.3) brightness(1.2);
+}
+
+.game.wind {
+  background-image: url(./bg/DAY.png);
+  filter: saturate(0.8) sepia(0.2);
+}
+
+/* Fox Shivering (Snow) */
+.fox-shivering.fox {
+  background-image: url(./pet/Rain.png);
+  background-repeat: no-repeat;
+  width: 134px;
+  height: 153px;
+  animation: shivering 0.1s steps(2) infinite alternate;
+}
+
+@keyframes shivering {
+  from {
+    transform: translateX(0px);
+  }
+
+  to {
+    transform: translateX(3px);
+  }
+}
+
+/* Fox Wind */
+.fox-wind.fox {
+  background-image: url(./pet/Rain.png);
+  background-repeat: no-repeat;
+  width: 134px;
+  height: 153px;
+  animation: blown 0.2s infinite alternate;
+}
+
+@keyframes blown {
+  from {
+    transform: skewX(0deg) translateX(0px);
+  }
+
+  to {
+    transform: skewX(-5deg) translateX(-5px);
+  }
+}
+
+/* Foreground Snow (falling dots) */
+.foreground-snow {
+  display: none;
+  background-image:
+    radial-gradient(circle, white 2px, transparent 2px),
+    radial-gradient(circle, white 3px, transparent 3px);
+  background-size: 50px 50px, 100px 100px;
+  background-position: 0 0, 20px 20px;
+  animation: snowing 2s linear infinite;
+  width: 606px;
+  height: 516px;
+  position: absolute;
+  top: 56px;
+  left: 60px;
+  z-index: 5;
+}
+
+.snow~.foreground-snow {
+  display: block;
+}
+
+@keyframes snowing {
+  to {
+    background-position: 0 100px, 20px 200px;
+  }
+}
+
+/* Foreground Wind (leaves/lines blowing) */
+.foreground-wind {
+  display: none;
+  background-image: linear-gradient(to bottom, transparent 48%, rgba(255, 255, 255, 0.4) 50%, transparent 52%);
+  background-size: 100px 100px;
+  background-position: 0 0;
+  animation: blowing 0.5s linear infinite;
+  width: 606px;
+  height: 516px;
+  position: absolute;
+  top: 56px;
+  left: 60px;
+  z-index: 5;
+}
+
+.wind~.foreground-wind {
+  display: block;
+}
+
+@keyframes blowing {
+  to {
+    background-position: 200px 0;
+  }
+}
+
+/* PANDA STYLES (Smart Sliced Frames) */
+.fox[class*="panda-"] {
+  /* Give the Panda a fixed 140x140 bounding box */
+  width: 140px;
+  height: 140px;
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: bottom center;
+  /* Fix hovering! Always sit on the floor */
+  animation: none;
+  /* override steps() from fox */
+}
+
+/* 1) Standing idle (Frame 1) */
+.fox.panda-idling,
+.fox.panda-wind {
+  background-image: var(--panda-frame-1);
+  top: 361px;
+  left: 285px;
+  animation: panda-idle 2s ease-in-out infinite;
+}
+
+@keyframes panda-idle {
+
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+
+  50% {
+    transform: scaleY(0.97) scaleX(1.02);
+  }
+}
+
+/* 2) Eating bamboo (5 Frames) */
+.fox.panda-eating {
+  top: 361px;
+  left: 285px;
+  animation: panda-eating-anim 0.5s steps(5) infinite;
+}
+
+@keyframes panda-eating-anim {
+  0% {
+    background-image: var(--panda-frame-18);
+  }
+
+  20% {
+    background-image: var(--panda-frame-19);
+  }
+
+  40% {
+    background-image: var(--panda-frame-20);
+  }
+
+  60% {
+    background-image: var(--panda-frame-21);
+  }
+
+  80%,
+  100% {
+    background-image: var(--panda-frame-22);
+  }
+}
+
+/* 3) Sleeping (4 frames) */
+.fox.panda-sleep {
+  top: 381px;
+  left: 485px;
+  animation: panda-sleep 3s infinite;
+}
+
+@keyframes panda-sleep {
+  0%, 24.9% { background-image: var(--panda-frame-42); }
+  25%, 49.9% { background-image: var(--panda-frame-43); }
+  50%, 74.9% { background-image: var(--panda-frame-44); }
+  75%, 100% { background-image: var(--panda-frame-45); }
+}
+
+/* 4) Pooping (5 frames) */
+.fox.panda-pooping {
+  top: 361px; left: 285px;
+  animation: panda-pooping-anim 5s steps(5) forwards;
+}
+
+@keyframes panda-pooping-anim {
+  0% { background-image: var(--panda-frame-30); }
+  25% { background-image: var(--panda-frame-31); }
+  50% { background-image: var(--panda-frame-32); }
+  75% { background-image: var(--panda-frame-33); }
+  100% { background-image: var(--panda-frame-34); }
+}
+
+
+/* 5) Happy/Celebrating (Frame 5 fallback, now overridden) */
+.fox.panda-celebrate {
+  top: 361px; left: 285px;
+  animation: panda-celebrating-anim 0.8s infinite;
+}
+
+@keyframes panda-celebrating-anim {
+  0%, 24.9% { background-image: var(--panda-frame-38); }
+  25%, 49.9% { background-image: var(--panda-frame-39); }
+  50%, 74.9% { background-image: var(--panda-frame-40); }
+  75%, 100% { background-image: var(--panda-frame-41); }
+}
+
+@keyframes panda-jump {
+  0% {
+    transform: translateY(0);
+  }
+
+  100% {
+    transform: translateY(-20px);
+  }
+}
+
+/* Other states using Sheet 2 */
+.fox.panda-rain {
+  top: 361px;
+  left: 285px;
+  background-image: none;
+  animation: panda-rain-anim 1.5s infinite;
+}
+
+@keyframes panda-rain-anim {
+  0%, 19.9% { background-image: var(--panda-frame-49); }
+  20%, 39.9% { background-image: var(--panda-frame-50); }
+  40%, 59.9% { background-image: var(--panda-frame-51); }
+  60%, 79.9% { background-image: var(--panda-frame-52); }
+  80%, 100% { background-image: var(--panda-frame-53); }
+}
+
+.fox.panda-shivering {
+  background-image: none;
+  top: 361px;
+  left: 285px;
+  animation: panda-snow-anim 1.5s infinite, panda-shiver 0.1s infinite;
+}
+
+@keyframes panda-snow-anim {
+  0%, 19.9% { background-image: var(--panda-frame-54); }
+  20%, 39.9% { background-image: var(--panda-frame-55); }
+  40%, 59.9% { background-image: var(--panda-frame-56); }
+  60%, 79.9% { background-image: var(--panda-frame-57); }
+  80%, 100% { background-image: var(--panda-frame-58); }
+}
+
+@keyframes panda-shiver {
+
+  0%,
+  100% {
+    transform: translateX(-2px) translateY(-2px);
+  }
+
+  50% {
+    transform: translateX(2px) translateY(2px);
+  }
+}
+
+.fox.panda-hungry {
+  top: 361px;
+  left: 285px;
+  animation: panda-hungry-anim 1s steps(2) infinite;
+}
+
+@keyframes panda-hungry-anim {
+  0% {
+    background-image: var(--panda-frame-28);
+  }
+
+  100% {
+    background-image: var(--panda-frame-29);
+  }
+}
+
+.fox.panda-dead {
+  width: 118px !important;
+  height: 119px !important;
+  top: 380px !important;
+  left: 243px !important;
+  animation: panda-dead-anim 1s infinite;
+}
+
+@keyframes panda-dead-anim {
+  0%, 33.2% { background-image: var(--panda-frame-46); }
+  33.3%, 66.5% { background-image: var(--panda-frame-47); }
+  66.6%, 100% { background-image: var(--panda-frame-48); }
+}
+
+.fox.panda-egg {
+  top: 361px;
+  left: 248px;
+  animation: panda-hatching 4s forwards;
+}
+
+@keyframes panda-hatching {
+  0% {
+    background-image: var(--panda-frame-11);
+  }
+
+  14% {
+    background-image: var(--panda-frame-12);
+  }
+
+  28% {
+    background-image: var(--panda-frame-13);
+  }
+
+  42% {
+    background-image: var(--panda-frame-14);
+  }
+
+  57% {
+    background-image: var(--panda-frame-15);
+  }
+
+  71% {
+    background-image: var(--panda-frame-16);
+  }
+
+  85%,
+  100% {
+    background-image: var(--panda-frame-17);
+  }
+}

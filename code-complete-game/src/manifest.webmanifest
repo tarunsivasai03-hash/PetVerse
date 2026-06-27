@@ -1,0 +1,16 @@
+{
+  "name": "Fox Pet",
+  "short_name": "Fox Pet",
+  "description": "A digital fox pet game",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "./pet/FoxBase.png",
+      "sizes": "117x165",
+      "type": "image/png"
+    }
+  ]
+}
